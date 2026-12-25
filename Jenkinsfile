@@ -53,6 +53,24 @@ pipeline {
       }
     }
 
+    stage('Push to Docker Hub') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'DH_USER', passwordVariable: 'DH_TOKEN')]) {
+          sh '''
+            set +x
+            echo "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin
+            docker tag "$IMAGE" "$DH_USER/submission-portal:$GIT_COMMIT"
+            docker push "$DH_USER/submission-portal:$GIT_COMMIT"
+          '''
+        }
+      }
+      post {
+        always {
+          sh 'docker logout || true'
+        }
+      }
+    }
+
     stage('Health Check') {
       steps {
         sh 'docker compose up -d --no-build --wait --wait-timeout 90 portal'
