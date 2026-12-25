@@ -1,0 +1,30 @@
+name: submission-portal
+
+services:
+  portal:
+    build: .
+    image: submission-portal:${IMAGE_TAG:-1.0}
+    init: true
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DATA_DIR: /data
+      PORT: "3000"
+    volumes:
+      - portal-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/api/submissions"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  test:
+    build: .
+    image: submission-portal:${IMAGE_TAG:-1.0}
+    command: npm test
+    profiles: ["test"]
+
+volumes:
+  portal-data:
+    name: portal-data

@@ -62,6 +62,9 @@ module.exports = { createServer };
 
 if (require.main === module) {
   const port = process.env.PORT || 3000;
-  const dataFile = path.join(__dirname, '..', 'data', 'submissions.json');
-  createServer({ dataFile }).listen(port, () => console.log(`Portal running at http://localhost:${port}`));
+  const dataDir = process.env.DATA_DIR || path.join(__dirname, '..', 'data');
+  const dataFile = path.join(dataDir, 'submissions.json');
+  createServer({ dataFile }).listen(port, '0.0.0.0', () => {
+    console.log(`Portal running on 0.0.0.0:${port}, data directory: ${dataDir}`);
+  });
 }
