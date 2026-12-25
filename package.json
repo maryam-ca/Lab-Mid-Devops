@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node src/server.js",
     "test": "node --test test/portal.test.js",
+    "test:ci": "node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=/tmp/results.xml test/portal.test.js",
     "test:report": "node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./scripts/report-reporter.js --test-reporter-destination=stdout test/portal.test.js",
     "report:send": "node scripts/send-report.js",
     "receiver": "node receiver/receiver.js"
